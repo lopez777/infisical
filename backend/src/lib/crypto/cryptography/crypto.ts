@@ -4,6 +4,7 @@
 import crypto, { subtle } from "node:crypto";
 
 import bcrypt from "bcrypt";
+import argon2 from "argon2";
 import jwtDep from "jsonwebtoken";
 import nacl from "tweetnacl";
 import naclUtils from "tweetnacl-util";
@@ -407,7 +408,16 @@ const cryptographyFactory = () => {
         const hash = await hasher.hash(password, saltRounds);
         return hash;
       }
-      const hash = await bcrypt.hash(password, saltRounds);
+
+      // argon2id added for new password hashes
+      const argonOptions = {
+        type: argon2.argon2id,
+        memoryCost: 1 << 15, 
+        timeCost: 3,
+        parallelism: 1
+      };
+
+      const hash = await argon2.hash(password, argonOptions);
       return hash;
     };
 
@@ -416,8 +426,33 @@ const cryptographyFactory = () => {
         const isValid = await hasherFipsValidated().compare(password, hash);
         return isValid;
       }
-      const isValid = await bcrypt.compare(password, hash);
-      return isValid;
+
+      // check to see if stored hash is bcrypt
+      if (typeof hash === "string" && (hash.startsWith("$2a$") || hash.startsWith("$2b$") || hash.startsWith("$2y$") || hash.startsWith("$2$"))) {
+        try {
+          const isValid = await bcrypt.compare(password, hash);
+          return isValid;
+        } 
+        catch (err) {
+          return false;
+        }
+      }
+    
+      // else assume Argon2 hash
+      try {
+        const isValid = await argon2.verify(hash, password);
+        return isValid;
+      } 
+      catch (err) {
+        // fall back to bcrypt just in case
+        try {
+          const isValid = await bcrypt.compare(password, hash);
+          return isValid;
+        } 
+        catch {
+          return false;
+        }
+      }
     };
 
     return {
@@ -429,10 +464,40 @@ const cryptographyFactory = () => {
   const jwt = () => {
     $checkIsInitialized();
 
+    const allowedAlgs = ["HS512", "RS256", "ES256"];
+
+    const sign = (payload: any, secretOrPrivateKey: any, options: any = {}) => {
+      // default to HS512
+      if (!options || !options.algorithm) {
+        options = Object.assign({}, options, { algorithm: "HS512" });
+      }
+      // reject weak algorithms
+      if (options.algorithm && options.algorithm === "HS256") {
+        throw new CryptographyError({ message: "HS256 is not allowed. Use HS512 or an asymmetric algorithm (RS256/ES256)" });
+      }
+
+      return jwtDep.sign(payload, secretOrPrivateKey, options);
+    };
+
+    const verify = (token: string, secretOrPublicKey: any, options: any = {}) => {
+      // decode header to algo and reject weak ones
+      const decodedHeader: any = jwtDep.decode(token, { complete: true });
+      const alg = decodedHeader?.header?.alg;
+
+      if (alg && !allowedAlgs.includes(alg)) {
+        throw new CryptographyError({ message: `JWT token uses an unsupported algorithm: ${alg}` });
+      }
+
+      const verifyOptions = Object.assign({}, options, { algorithms: allowedAlgs });
+      return jwtDep.verify(token, secretOrPublicKey, verifyOptions);
+    };
+
+    const decode = jwtDep.decode;
+
     return {
-      sign: jwtDep.sign,
-      verify: jwtDep.verify,
-      decode: jwtDep.decode
+      sign,
+      verify,
+      decode
     };
   };
 
