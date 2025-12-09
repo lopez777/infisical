@@ -27,7 +27,7 @@ export const retryWithBackoff = async <T>(fn: () => Promise<T>, maxRetries = 3, 
       if (statusCode === 403) {
         const rateLimitReset = gitHubError.response?.headers?.["x-ratelimit-reset"];
         if (rateLimitReset) {
-          const resetTime = parseInt(rateLimitReset, 10) * 1000;
+          const resetTime = Number.parseInt(rateLimitReset, 10) * 1000;
           const waitTime = Math.max(resetTime - Date.now(), baseDelay);
           await delay(Math.min(waitTime, 60000));
         } else {

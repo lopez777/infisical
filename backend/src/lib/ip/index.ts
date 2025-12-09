@@ -42,7 +42,7 @@ export const extractIPDetails = (ip: string) => {
   return {
     ipAddress: ipNet,
     type,
-    prefix: parseInt(prefix, 10)
+    prefix: Number.parseInt(prefix, 10)
   };
 };
 
@@ -59,7 +59,7 @@ export const extractIPDetails = (ip: string) => {
 export const isValidCidr = (cidr: string): boolean => {
   const [ip, prefix] = cidr.split("/");
 
-  const prefixNum = parseInt(prefix, 10);
+  const prefixNum = Number.parseInt(prefix, 10);
 
   // ensure prefix exists and is a number within the appropriate range for each IP version
   if (

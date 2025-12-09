@@ -180,7 +180,7 @@ export const pitServiceFactory = ({
             isUpdate: change.isUpdate,
             changeType: change.changeType
           },
-          (Number.parseInt(change.secretVersion, 10) - 1).toString(),
+          (Number.Number.parseInt(change.secretVersion, 10) - 1).toString(),
           actorId,
           actor,
           actorOrgId,
@@ -192,7 +192,7 @@ export const pitServiceFactory = ({
       } else if (isFolderCommitChange(change)) {
         change.versions = await folderService.getFolderVersions(
           change,
-          (Number.parseInt(change.folderVersion, 10) - 1).toString(),
+          (Number.Number.parseInt(change.folderVersion, 10) - 1).toString(),
           change.folderChangeId
         );
       }

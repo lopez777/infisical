@@ -1033,7 +1033,7 @@ export const secretFolderServiceFactory = ({
     const versions = await folderVersionDAL.find({
       folderId,
       $in: {
-        version: folderVersions.map((v) => Number.parseInt(v, 10))
+        version: folderVersions.map((v) => Number.Number.parseInt(v, 10))
       }
     });
     return versions;

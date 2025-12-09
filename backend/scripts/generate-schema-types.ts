@@ -72,7 +72,7 @@ const getZodDefaultValue = (type: unknown, value: string | number | boolean | Ob
     }
     case "bigint": {
       if ((value as string).includes("nextval")) return;
-      return `.default(${parseInt((value as string).split("::")[0].slice(1, -1), 10)})`;
+      return `.default(${Number.parseInt((value as string).split("::")[0].slice(1, -1), 10)})`;
     }
     case "text":
       if (typeof value === "string" && value.includes("::")) {

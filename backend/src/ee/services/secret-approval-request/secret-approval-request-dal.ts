@@ -381,11 +381,11 @@ export const secretApprovalRequestDALFactory = (db: TDbClient) => {
         .count("status");
 
       return {
-        open: parseInt(
+        open: Number.parseInt(
           (docs.find(({ status }) => status === RequestState.Open) as { count: string })?.count || "0",
           10
         ),
-        closed: parseInt(
+        closed: Number.parseInt(
           (docs.find(({ status }) => status === RequestState.Closed) as { count: string })?.count || "0",
           10
         )

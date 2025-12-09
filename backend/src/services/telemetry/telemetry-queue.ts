@@ -39,8 +39,8 @@ export const telemetryQueueServiceFactory = ({
     const { instanceId } = await getServerCfg();
     const telemtryStats = await telemetryDAL.getTelemetryInstanceStats();
     // parse the redis values into integer
-    const numberOfSecretOperationsMade = parseInt((await keyStore.getItem(TELEMETRY_SECRET_OPERATIONS_KEY)) || "0", 10);
-    const numberOfSecretProcessed = parseInt((await keyStore.getItem(TELEMETRY_SECRET_PROCESSED_KEY)) || "0", 10);
+    const numberOfSecretOperationsMade = Number.parseInt((await keyStore.getItem(TELEMETRY_SECRET_OPERATIONS_KEY)) || "0", 10);
+    const numberOfSecretProcessed = Number.parseInt((await keyStore.getItem(TELEMETRY_SECRET_PROCESSED_KEY)) || "0", 10);
     const stats = { ...telemtryStats, numberOfSecretProcessed, numberOfSecretOperationsMade };
 
     // send to postHog

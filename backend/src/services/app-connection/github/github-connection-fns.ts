@@ -293,7 +293,7 @@ export const makePaginatedGitHubRequest = async <T, R = T[]>(
   // If there's a last page URL, get its page number and concurrently fetch every page starting from 2 to last
   if (lastPageUrl) {
     const lastPageParam = new URL(lastPageUrl).searchParams.get("page");
-    const totalPages = lastPageParam ? parseInt(lastPageParam, 10) : 1;
+    const totalPages = lastPageParam ? Number.parseInt(lastPageParam, 10) : 1;
 
     const pageRequests: Promise<AxiosResponse<R>>[] = [];
 

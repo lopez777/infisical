@@ -21,7 +21,7 @@ Component List
 function getComponentType(): ComponentType {
   while (true) {
     const input = prompt("Select a component (0-3): ");
-    const componentType = parseInt(input, 10);
+    const componentType = Number.parseInt(input, 10);
 
     if (componentType === 0) {
       console.log("Exiting the program. Goodbye!");

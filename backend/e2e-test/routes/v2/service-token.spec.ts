@@ -363,7 +363,7 @@ describe("Service token secret ops", async () => {
         workspaceId: seedData1.project.id,
         environment: seedData1.environment.slug,
         secretPath: path,
-        secrets: Array.from(Array(5)).map((_e, i) => ({
+        secrets: Array.from(new Array(5)).map((_e, i) => ({
           secretName: `BULK-${secret.key}-${i + 1}`,
           ...encryptSecret(projectKey, `BULK-${secret.key}-${i + 1}`, secret.value, secret.comment)
         }))
@@ -377,7 +377,7 @@ describe("Service token secret ops", async () => {
     const secrets = await getSecrets(seedData1.environment.slug, path);
     expect(secrets).toEqual(
       expect.arrayContaining(
-        Array.from(Array(5)).map((_e, i) =>
+        Array.from(new Array(5)).map((_e, i) =>
           expect.objectContaining({
             key: `BULK-${secret.key}-${i + 1}`,
             type: SecretType.Shared
@@ -387,7 +387,7 @@ describe("Service token secret ops", async () => {
     );
 
     await Promise.all(
-      Array.from(Array(5)).map((_e, i) =>
+      Array.from(new Array(5)).map((_e, i) =>
         deleteSecret({ path, token: serviceToken, key: `BULK-${secret.key}-${i + 1}` })
       )
     );
@@ -406,7 +406,7 @@ describe("Service token secret ops", async () => {
         workspaceId: seedData1.project.id,
         environment: seedData1.environment.slug,
         secretPath: path,
-        secrets: Array.from(Array(5)).map((_e, i) => ({
+        secrets: Array.from(new Array(5)).map((_e, i) => ({
           secretName: `BULK-${secret.key}-${i + 1}`,
           ...encryptSecret(projectKey, `BULK-${secret.key}-${i + 1}`, secret.value, secret.comment)
         }))
@@ -419,7 +419,7 @@ describe("Service token secret ops", async () => {
 
   test.each(testSecrets)("Bulk update secrets in path $path", async ({ secret, path }) => {
     await Promise.all(
-      Array.from(Array(5)).map((_e, i) =>
+      Array.from(new Array(5)).map((_e, i) =>
         createSecret({ projectKey, token: serviceToken, ...secret, key: `BULK-${secret.key}-${i + 1}`, path })
       )
     );
@@ -434,7 +434,7 @@ describe("Service token secret ops", async () => {
         workspaceId: seedData1.project.id,
         environment: seedData1.environment.slug,
         secretPath: path,
-        secrets: Array.from(Array(5)).map((_e, i) => ({
+        secrets: Array.from(new Array(5)).map((_e, i) => ({
           secretName: `BULK-${secret.key}-${i + 1}`,
           ...encryptSecret(projectKey, `BULK-${secret.key}-${i + 1}`, "update-value", secret.comment)
         }))
@@ -448,7 +448,7 @@ describe("Service token secret ops", async () => {
     const secrets = await getSecrets(seedData1.environment.slug, path);
     expect(secrets).toEqual(
       expect.arrayContaining(
-        Array.from(Array(5)).map((_e, i) =>
+        Array.from(new Array(5)).map((_e, i) =>
           expect.objectContaining({
             key: `BULK-${secret.key}-${i + 1}`,
             value: "update-value",
@@ -458,7 +458,7 @@ describe("Service token secret ops", async () => {
       )
     );
     await Promise.all(
-      Array.from(Array(5)).map((_e, i) =>
+      Array.from(new Array(5)).map((_e, i) =>
         deleteSecret({ path, key: `BULK-${secret.key}-${i + 1}`, token: serviceToken })
       )
     );
@@ -466,7 +466,7 @@ describe("Service token secret ops", async () => {
 
   test.each(testSecrets)("Bulk delete secrets in path $path", async ({ secret, path }) => {
     await Promise.all(
-      Array.from(Array(5)).map((_e, i) =>
+      Array.from(new Array(5)).map((_e, i) =>
         createSecret({ projectKey, token: serviceToken, ...secret, key: `BULK-${secret.key}-${i + 1}`, path })
       )
     );
@@ -481,7 +481,7 @@ describe("Service token secret ops", async () => {
         workspaceId: seedData1.project.id,
         environment: seedData1.environment.slug,
         secretPath: path,
-        secrets: Array.from(Array(5)).map((_e, i) => ({
+        secrets: Array.from(new Array(5)).map((_e, i) => ({
           secretName: `BULK-${secret.key}-${i + 1}`
         }))
       }
@@ -495,7 +495,7 @@ describe("Service token secret ops", async () => {
     const secrets = await getSecrets(seedData1.environment.slug, path);
     expect(secrets).toEqual(
       expect.not.arrayContaining(
-        Array.from(Array(5)).map((_e, i) =>
+        Array.from(new Array(5)).map((_e, i) =>
           expect.objectContaining({
             key: `BULK-${secret.value}-${i + 1}`,
             type: SecretType.Shared

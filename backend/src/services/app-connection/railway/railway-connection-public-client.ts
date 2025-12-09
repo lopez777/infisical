@@ -38,7 +38,7 @@ export function getRailwayRatelimiter(headers: AxiosResponse["headers"]): {
   wait: () => Promise<void>;
 } {
   const retryAfter: number | undefined = headers["Retry-After"] as number | undefined;
-  const requestsLeft = parseInt(headers["X-RateLimit-Remaining"] as string, 10);
+  const requestsLeft = Number.parseInt(headers["X-RateLimit-Remaining"] as string, 10);
   const limitResetAt = headers["X-RateLimit-Reset"] as string;
 
   const now = +new Date();

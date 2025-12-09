@@ -159,7 +159,7 @@ export const secretRotationServiceFactory = ({
         return;
       }
       if (type === "integer") {
-        formattedInputs[key] = parseInt(value as string, 10);
+        formattedInputs[key] = Number.parseInt(value as string, 10);
         return;
       }
       formattedInputs[key] = JSON.parse(value as string);

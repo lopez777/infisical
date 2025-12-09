@@ -132,10 +132,10 @@ const makeRequest = async <T>(
     clearTimeout(timeout);
 
     const rateLimit: RateLimitInfo = {
-      remaining: parseInt(response.headers.get("X-RateLimit-Remaining") || "0", 10),
-      reset: new Date(parseInt(response.headers.get("X-RateLimit-Reset") || "0", 10) * 1000),
-      used: parseInt(response.headers.get("X-RateLimit-Used") || "0", 10),
-      limit: parseInt(response.headers.get("X-RateLimit-Limit") || "5000", 10)
+      remaining: Number.parseInt(response.headers.get("X-RateLimit-Remaining") || "0", 10),
+      reset: new Date(Number.parseInt(response.headers.get("X-RateLimit-Reset") || "0", 10) * 1000),
+      used: Number.parseInt(response.headers.get("X-RateLimit-Used") || "0", 10),
+      limit: Number.parseInt(response.headers.get("X-RateLimit-Limit") || "5000", 10)
     };
 
     if (!response.ok) {

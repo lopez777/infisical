@@ -333,7 +333,7 @@ export const certificateProfileDALFactory = (db: TDbClient) => {
       }
 
       const result = await query.count("*").first();
-      return parseInt((result as unknown as { count: string }).count || "0", 10);
+      return Number.parseInt((result as unknown as { count: string }).count || "0", 10);
     } catch (error) {
       throw new DatabaseError({ error, name: "Count certificate profiles by project id" });
     }
@@ -420,7 +420,7 @@ export const certificateProfileDALFactory = (db: TDbClient) => {
     try {
       const doc = await (tx || db)(TableName.Certificate).where("profileId", profileId).count("*").first();
 
-      return parseInt((doc as unknown as { count: string }).count || "0", 10);
+      return Number.parseInt((doc as unknown as { count: string }).count || "0", 10);
     } catch (error) {
       throw new DatabaseError({ error, name: "Check if certificate profile is in use" });
     }

@@ -120,7 +120,7 @@ const makeSqlConnection = (
           //       The reason we are not using parameters binding is that the "ALTER USER" syntax is DDL,
           //       parameters binding is not supported. But just in case if the this code got copied
           //       around and repurposed, let's just do some naive escaping regardless
-          await client.raw(`ALTER USER :username: WITH PASSWORD '${newPassword.replace(/'/g, "''")}'`, {
+          await client.raw(`ALTER USER :username: WITH PASSWORD '${newPassword.replaceAll(/'/g, "''")}'`, {
             username: currentCredentials.username
           });
           return { username: currentCredentials.username, password: newPassword };

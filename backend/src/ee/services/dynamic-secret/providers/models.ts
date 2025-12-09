@@ -524,7 +524,7 @@ export const DynamicSecretTotpSchema = z.discriminatedUnion("configType", [
       .string()
       .trim()
       .min(1)
-      .transform((val) => val.replace(/\s+/g, "")),
+      .transform((val) => val.replaceAll(/\s+/g, "")),
     period: z.number().optional(),
     algorithm: z.nativeEnum(TotpAlgorithm).optional(),
     digits: z.number().optional()

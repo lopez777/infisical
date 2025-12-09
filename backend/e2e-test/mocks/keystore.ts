@@ -9,7 +9,7 @@ export const mockKeyStore = (): TKeyStoreFactory => {
   const store: Record<string, string | number | Buffer> = {};
 
   const getRegex = (pattern: string) =>
-    new RE2(`^${pattern.replace(/[-[\]/{}()+?.\\^$|]/g, "\\$&").replace(/\*/g, ".*")}$`);
+    new RE2(`^${pattern.replaceAll(/[-[\]/{}()+?.\\^$|]/g, "\\$&").replaceAll(/\*/g, ".*")}$`);
 
   return {
     setItem: async (key, value) => {

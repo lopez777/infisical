@@ -96,7 +96,7 @@ export const apiEnrollmentConfigDALFactory = (db: TDbClient) => {
         return countValue;
       }
       if (typeof countValue === "string") {
-        const parsed = parseInt(countValue, 10);
+        const parsed = Number.parseInt(countValue, 10);
         return Number.isNaN(parsed) ? 0 : parsed;
       }
 

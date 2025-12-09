@@ -31,7 +31,7 @@ export function getNetlifyRatelimiter(response: AxiosResponse): {
     });
   };
 
-  let remaining = parseInt(response.headers["X-RateLimit-Remaining"] as string, 10);
+  let remaining = Number.parseInt(response.headers["X-RateLimit-Remaining"] as string, 10);
   let isRatelimited = response.status === HttpStatusCode.TooManyRequests;
 
   if (isRatelimited) {

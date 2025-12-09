@@ -73,7 +73,7 @@ export const certificateDALFactory = (db: TDbClient) => {
 
       const count = await query.count("*").first();
 
-      return parseInt((count as unknown as CountResult).count || "0", 10);
+      return Number.parseInt((count as unknown as CountResult).count || "0", 10);
     } catch (error) {
       throw new DatabaseError({ error, name: "Count all project certificates" });
     }
@@ -91,7 +91,7 @@ export const certificateDALFactory = (db: TDbClient) => {
 
       const count = await query.count("*").first();
 
-      return parseInt((count as unknown as CountResult).count || "0", 10);
+      return Number.parseInt((count as unknown as CountResult).count || "0", 10);
     } catch (error) {
       throw new DatabaseError({ error, name: "Count all subscriber certificates" });
     }
@@ -215,7 +215,7 @@ export const certificateDALFactory = (db: TDbClient) => {
 
       const count = await query.count("*").first();
 
-      return parseInt((count as unknown as CountResult).count || "0", 10);
+      return Number.parseInt((count as unknown as CountResult).count || "0", 10);
     } catch (error) {
       throw new DatabaseError({ error, name: "Count active certificates for sync" });
     }

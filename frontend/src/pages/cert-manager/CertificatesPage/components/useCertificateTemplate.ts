@@ -16,7 +16,7 @@ const convertTemplateTtlToCertificateTtl = (templateTtl: string): string => {
   if (!match) return templateTtl;
 
   const [, value, unit] = match;
-  const numValue = parseInt(value, 10);
+  const numValue = Number.parseInt(value, 10);
 
   switch (unit) {
     case "m":

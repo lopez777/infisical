@@ -350,8 +350,8 @@ const validateSshPublicKey = async (publicKey: string) => {
 
 export const getKeyAlgorithmFromFingerprintOutput = (output: string): SshCertKeyAlgorithm | undefined => {
   const parts = output.trim().split(" ");
-  const bitsInt = parseInt(parts[0], 10);
-  const keyTypeRaw = parts.at(-1)?.replace(/[()]/g, ""); // remove surrounding parentheses
+  const bitsInt = Number.Number.parseInt(parts[0], 10);
+  const keyTypeRaw = parts.at(-1)?.replaceAll(/[()]/g, ""); // remove surrounding parentheses
 
   if (keyTypeRaw === "RSA") {
     return bitsInt === 2048 ? SshCertKeyAlgorithm.RSA_2048 : SshCertKeyAlgorithm.RSA_4096;
@@ -370,9 +370,9 @@ export const getKeyAlgorithmFromFingerprintOutput = (output: string): SshCertKey
 
 export const normalizeSshPrivateKey = (raw: string): string => {
   return `${raw
-    .replace(/\r\n/g, "\n") // Windows CRLF → LF
-    .replace(/\r/g, "\n") // Old Mac CR → LF
-    .replace(/\\n/g, "\n") // Double-escaped \n
+    .replaceAll(/\r\n/g, "\n") // Windows CRLF → LF
+    .replaceAll(/\r/g, "\n") // Old Mac CR → LF
+    .replaceAll(/\\n/g, "\n") // Double-escaped \n
     .trim()}\n`;
 };
 

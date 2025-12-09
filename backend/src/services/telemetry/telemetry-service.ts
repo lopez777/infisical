@@ -45,7 +45,7 @@ const getBucketForDistinctId = (distinctId: string): string => {
   const hash = crypto.nativeCrypto.createHash("sha256").update(distinctId).digest("hex");
 
   // Take first 8 characters and convert to number for better distribution
-  const hashNumber = parseInt(hash.substring(0, 8), 16);
+  const hashNumber = Number.parseInt(hash.substring(0, 8), 16);
   const bucketIndex = hashNumber % TELEMETRY_BUCKET_COUNT;
 
   return TELEMETRY_BUCKET_NAMES[bucketIndex];

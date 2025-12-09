@@ -302,7 +302,7 @@ export const registerOrgRouter = async (server: FastifyZodProvider) => {
           .refine(
             (val) => {
               const numericPart = val.slice(0, -1);
-              return parseInt(numericPart, 10) >= 1;
+              return Number.parseInt(numericPart, 10) >= 1;
             },
             { message: "Duration value must be at least 1" }
           )

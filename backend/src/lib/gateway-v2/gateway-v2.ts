@@ -32,7 +32,7 @@ export const createRelayConnection = async ({
 }): Promise<net.Socket> => {
   const [targetHost] = await verifyHostInputValidity(relayHost);
   const [, portStr] = relayHost.split(":");
-  const port = parseInt(portStr, 10) || 8443;
+  const port = Number.parseInt(portStr, 10) || 8443;
 
   const serverCAs = splitPemChain(serverCertificateChain);
   const tlsOptions: tls.ConnectionOptions = {

@@ -54,7 +54,7 @@ export const snapshotDALFactory = (db: TDbClient) => {
         .groupBy(["folderId"])
         .count("folderId")
         .first();
-      return parseInt((doc?.count as string) || "0", 10);
+      return Number.parseInt((doc?.count as string) || "0", 10);
     } catch (error) {
       throw new DatabaseError({ error, name: "CountOfProjectSnapshot" });
     }

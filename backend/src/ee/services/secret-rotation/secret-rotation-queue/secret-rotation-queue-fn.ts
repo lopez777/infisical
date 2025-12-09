@@ -75,7 +75,7 @@ const getInterpolationValue = (variables: TSecretRotationData) => (key: string) 
     const [keyword, ...arg] = key.split("|").map((el) => el.trim());
     switch (keyword) {
       case "random": {
-        return alphaNumericNanoId(parseInt(arg[0], 10));
+        return alphaNumericNanoId(Number.parseInt(arg[0], 10));
       }
       default: {
         throw Error(`Interpolation key not found - ${key}`);

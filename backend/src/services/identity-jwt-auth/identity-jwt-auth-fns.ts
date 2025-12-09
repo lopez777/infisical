@@ -6,7 +6,7 @@ export const doesFieldValueMatchJwtPolicy = (fieldValue: string | boolean | numb
   }
 
   if (typeof fieldValue === "number") {
-    return fieldValue === parseInt(policyValue, 10);
+    return fieldValue === Number.parseInt(policyValue, 10);
   }
 
   return policyValue === fieldValue || picomatch.isMatch(fieldValue, policyValue);

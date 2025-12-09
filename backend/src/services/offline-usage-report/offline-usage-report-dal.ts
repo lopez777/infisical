@@ -34,15 +34,15 @@ export const offlineUsageReportDALFactory = (db: TDbClient) => {
 
     const usersByAuthMethod = authMethodStats.reduce(
       (acc: Record<string, number>, row: { auth_method: string; count: string }) => {
-        acc[row.auth_method] = parseInt(row.count, 10);
+        acc[row.auth_method] = Number.parseInt(row.count, 10);
         return acc;
       },
       {} as Record<string, number>
     );
 
     return {
-      totalUsers: parseInt(userMetrics?.total_users || "0", 10),
-      adminUsers: parseInt(userMetrics?.admin_users || "0", 10),
+      totalUsers: Number.parseInt(userMetrics?.total_users || "0", 10),
+      adminUsers: Number.parseInt(userMetrics?.admin_users || "0", 10),
       usersByAuthMethod
     };
   };
@@ -70,14 +70,14 @@ export const offlineUsageReportDALFactory = (db: TDbClient) => {
 
     const machineIdentitiesByAuthMethod = authMethodStats.reduce(
       (acc: Record<string, number>, row: { authMethod: string; count: string }) => {
-        acc[row.authMethod] = parseInt(row.count, 10);
+        acc[row.authMethod] = Number.parseInt(row.count, 10);
         return acc;
       },
       {} as Record<string, number>
     );
 
     return {
-      totalMachineIdentities: parseInt(identityMetrics?.total_identities || "0", 10),
+      totalMachineIdentities: Number.parseInt(identityMetrics?.total_identities || "0", 10),
       machineIdentitiesByAuthMethod
     };
   };
@@ -91,12 +91,12 @@ export const offlineUsageReportDALFactory = (db: TDbClient) => {
       .groupBy("type")) as Array<{ type: string; count: string }>;
 
     const totalProjects = projectMetrics.reduce(
-      (sum, row: { type: string; count: string }) => sum + parseInt(row.count, 10),
+      (sum, row: { type: string; count: string }) => sum + Number.parseInt(row.count, 10),
       0
     );
     const projectsByType = projectMetrics.reduce(
       (acc: Record<string, number>, row: { type: string; count: string }) => {
-        acc[row.type] = parseInt(row.count, 10);
+        acc[row.type] = Number.parseInt(row.count, 10);
         return acc;
       },
       {} as Record<string, number>
@@ -117,7 +117,7 @@ export const offlineUsageReportDALFactory = (db: TDbClient) => {
     const averageSecretsPerProject =
       secretsPerProject.length > 0
         ? secretsPerProject.reduce(
-            (sum, row: { projectId: string; count: string }) => sum + parseInt(row.count, 10),
+            (sum, row: { projectId: string; count: string }) => sum + Number.parseInt(row.count, 10),
             0
           ) / secretsPerProject.length
         : 0;
@@ -135,7 +135,7 @@ export const offlineUsageReportDALFactory = (db: TDbClient) => {
       | { count: string }
       | undefined;
 
-    const totalSecrets = parseInt(totalSecretsResult?.count || "0", 10);
+    const totalSecrets = Number.parseInt(totalSecretsResult?.count || "0", 10);
 
     // Get secrets by project
     const secretsByProject = (await db
@@ -155,7 +155,7 @@ export const offlineUsageReportDALFactory = (db: TDbClient) => {
         (row: { projectId: string; projectName: string; secretCount: string }) => ({
           projectId: row.projectId,
           projectName: row.projectName,
-          secretCount: parseInt(row.secretCount, 10)
+          secretCount: Number.parseInt(row.secretCount, 10)
         })
       )
     };
@@ -167,7 +167,7 @@ export const offlineUsageReportDALFactory = (db: TDbClient) => {
       | undefined;
 
     return {
-      totalSecretSyncs: parseInt(totalSecretSyncsResult?.count || "0", 10)
+      totalSecretSyncs: Number.parseInt(totalSecretSyncsResult?.count || "0", 10)
     };
   };
 
@@ -177,7 +177,7 @@ export const offlineUsageReportDALFactory = (db: TDbClient) => {
       | undefined;
 
     return {
-      totalDynamicSecrets: parseInt(totalDynamicSecretsResult?.count || "0", 10)
+      totalDynamicSecrets: Number.parseInt(totalDynamicSecretsResult?.count || "0", 10)
     };
   };
 
@@ -188,8 +188,8 @@ export const offlineUsageReportDALFactory = (db: TDbClient) => {
       db.from(TableName.SecretRotationV2).count("* as count").first() as Promise<{ count: string } | undefined>
     ]);
 
-    const totalV1Rotations = parseInt(v1RotationsResult?.count || "0", 10);
-    const totalV2Rotations = parseInt(v2RotationsResult?.count || "0", 10);
+    const totalV1Rotations = Number.parseInt(v1RotationsResult?.count || "0", 10);
+    const totalV2Rotations = Number.parseInt(v2RotationsResult?.count || "0", 10);
 
     return {
       totalSecretRotations: totalV1Rotations + totalV2Rotations

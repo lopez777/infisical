@@ -298,7 +298,7 @@ const parseTtlToDays = (ttl: string): number => {
   }
 
   const [, value, unit] = match;
-  const numValue = parseInt(value, 10);
+  const numValue = Number.parseInt(value, 10);
 
   switch (unit) {
     case "d":

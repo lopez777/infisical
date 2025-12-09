@@ -124,7 +124,7 @@ export const convertPatchLineToFileLineNumber = (patch: string, patchLineNumber:
     // Hunk header: @@ -a,b +c,d @@
     const hunkHeaderMatch = HunkHeaderRegex.match(line);
     if (hunkHeaderMatch) {
-      const startLine = parseInt(hunkHeaderMatch[1], 10);
+      const startLine = Number.parseInt(hunkHeaderMatch[1], 10);
       currentNewLine = startLine;
       // eslint-disable-next-line no-continue
       continue;

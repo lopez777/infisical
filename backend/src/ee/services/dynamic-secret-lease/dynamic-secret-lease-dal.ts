@@ -50,7 +50,7 @@ export const dynamicSecretLeaseDALFactory = (db: TDbClient) => {
         .count("*")
         .where({ dynamicSecretId })
         .first();
-      return parseInt(doc || "0", 10);
+      return Number.parseInt(doc || "0", 10);
     } catch (error) {
       throw new DatabaseError({ error, name: "DynamicSecretCountLeases" });
     }

@@ -173,7 +173,7 @@ export const certificateTemplateV2DALFactory = (db: TDbClient) => {
       }
 
       const result = await query.count("*").first();
-      return parseInt((result as unknown as { count: string }).count || "0", 10);
+      return Number.parseInt((result as unknown as { count: string }).count || "0", 10);
     } catch (error) {
       throw new DatabaseError({ error, name: "Count certificate templates v2 by project id" });
     }
@@ -202,14 +202,14 @@ export const certificateTemplateV2DALFactory = (db: TDbClient) => {
         .count("*")
         .first();
 
-      const profileUsage = parseInt((profileCount as unknown as CountResult).count || "0", 10) > 0;
+      const profileUsage = Number.parseInt((profileCount as unknown as CountResult).count || "0", 10) > 0;
 
       const certCount = await (tx || db)(TableName.Certificate)
         .where({ certificateTemplateId: templateId })
         .count("*")
         .first();
 
-      const certUsage = parseInt((certCount as unknown as CountResult).count || "0", 10) > 0;
+      const certUsage = Number.parseInt((certCount as unknown as CountResult).count || "0", 10) > 0;
 
       return profileUsage || certUsage;
     } catch (error) {

@@ -204,7 +204,7 @@ export const secretSyncQueueFactory = ({
 
     if (!concurrencyCount) return false;
 
-    const count = Number.parseInt(concurrencyCount, 10);
+    const count = Number.Number.parseInt(concurrencyCount, 10);
 
     if (Number.isNaN(count)) return false;
 
@@ -214,7 +214,7 @@ export const secretSyncQueueFactory = ({
   const $incrementConnectionConcurrencyCount = async (connectionId: string) => {
     const concurrencyCount = await keyStore.getItem(KeyStorePrefixes.AppConnectionConcurrentJobs(connectionId));
 
-    const currentCount = Number.parseInt(concurrencyCount || "0", 10);
+    const currentCount = Number.Number.parseInt(concurrencyCount || "0", 10);
 
     const incrementedCount = Number.isNaN(currentCount) ? 1 : currentCount + 1;
 
@@ -228,7 +228,7 @@ export const secretSyncQueueFactory = ({
   const $decrementConnectionConcurrencyCount = async (connectionId: string) => {
     const concurrencyCount = await keyStore.getItem(KeyStorePrefixes.AppConnectionConcurrentJobs(connectionId));
 
-    const currentCount = Number.parseInt(concurrencyCount || "0", 10);
+    const currentCount = Number.Number.parseInt(concurrencyCount || "0", 10);
 
     const decrementedCount = Math.max(0, Number.isNaN(currentCount) ? 0 : currentCount - 1);
 

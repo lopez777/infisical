@@ -66,7 +66,7 @@ export const orgAdminServiceFactory = ({
       { offset, limit, sort: [["name", "asc"]], count: true }
     );
 
-    const count = projects?.[0]?.count ? parseInt(projects?.[0]?.count, 10) : 0;
+    const count = projects?.[0]?.count ? Number.parseInt(projects?.[0]?.count, 10) : 0;
     return { projects, count };
   };
 

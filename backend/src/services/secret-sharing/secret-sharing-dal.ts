@@ -70,7 +70,7 @@ export const secretSharingDALFactory = (db: TDbClient) => {
         .count("*")
         .first();
 
-      return parseInt((count as unknown as CountResult).count || "0", 10);
+      return Number.parseInt((count as unknown as CountResult).count || "0", 10);
     } catch (error) {
       throw new DatabaseError({ error, name: "Count all user-org shared secrets" });
     }

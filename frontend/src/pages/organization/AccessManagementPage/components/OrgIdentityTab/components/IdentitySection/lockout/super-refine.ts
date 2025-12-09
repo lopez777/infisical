@@ -22,7 +22,7 @@ export function superRefineLockout(
   if (lockoutEnabled) {
     let isAnyParseError = false;
 
-    const parsedLockoutDuration = parseInt(lockoutDurationValue, 10);
+    const parsedLockoutDuration = Number.parseInt(lockoutDurationValue, 10);
     if (Number.isNaN(parsedLockoutDuration)) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
@@ -32,7 +32,7 @@ export function superRefineLockout(
       isAnyParseError = true;
     }
 
-    const parsedLockoutCounterReset = parseInt(lockoutCounterResetValue, 10);
+    const parsedLockoutCounterReset = Number.parseInt(lockoutCounterResetValue, 10);
     if (Number.isNaN(parsedLockoutCounterReset)) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

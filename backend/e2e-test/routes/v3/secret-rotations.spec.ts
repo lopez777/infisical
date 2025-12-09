@@ -28,7 +28,7 @@ type TDatabaseUserCredentials = {
   username: string;
 };
 
-const formatSqlUsername = (username: string) => `${username}_${uuidv4().slice(0, 8).replace(/-/g, "").toUpperCase()}`;
+const formatSqlUsername = (username: string) => `${username}_${uuidv4().slice(0, 8).replaceAll(/-/g, "").toUpperCase()}`;
 
 const getSecretValue = async (secretKey: string) => {
   const passwordSecret = await testServer.inject({

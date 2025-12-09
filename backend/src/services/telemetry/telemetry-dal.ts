@@ -8,16 +8,16 @@ export const telemetryDALFactory = (db: TDbClient) => {
   const getTelemetryInstanceStats = async () => {
     try {
       const userCount = (await db(TableName.Users).where({ isGhost: false }).count().first())?.count as string;
-      const users = parseInt(userCount || "0", 10);
+      const users = Number.parseInt(userCount || "0", 10);
 
       const identityCount = (await db(TableName.Identity).count().first())?.count as string;
-      const identities = parseInt(identityCount || "0", 10);
+      const identities = Number.parseInt(identityCount || "0", 10);
 
       const projectCount = (await db(TableName.Project).count().first())?.count as string;
-      const projects = parseInt(projectCount || "0", 10);
+      const projects = Number.parseInt(projectCount || "0", 10);
 
       const secretCount = (await db(TableName.Secret).count().first())?.count as string;
-      const secrets = parseInt(secretCount || "0", 10);
+      const secrets = Number.parseInt(secretCount || "0", 10);
 
       const organizationNames = await db(TableName.Organization).select("name");
       const organizations = organizationNames.length;
