@@ -86,7 +86,7 @@ services:
       dockerfile: Dockerfile.dev
     env_file: .env
     environment:
-      - DB_CONNECTION_URI=postgres://infisical:infisical@db/infisical?sslmode=disable
+      - DB_CONNECTION_URI=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db/infisical?sslmode=disable
     command: npm run migration:latest
     volumes:
       - ./backend/src:/app/src
@@ -109,7 +109,7 @@ services:
       - 4000:4000
     environment:
       - NODE_ENV=development
-      - DB_CONNECTION_URI=postgres://infisical:infisical@db/infisical?sslmode=disable
+      - DB_CONNECTION_URI=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db/infisical?sslmode=disable
       - TELEMETRY_ENABLED=false
     volumes:
       - ./backend/src:/app/src
